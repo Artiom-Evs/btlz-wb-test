@@ -1,7 +1,9 @@
 {
-    "name": "btlz-test",
+    "name": "btlz-wb-test",
     "version": "1.0.0",
-    "description": "your description",
+    "author": "artiom-evs",
+    "license": "ISC",
+    "description": "Application to synchronize Wildberries tariff data with Google Sheets and PostgreSQL",
     "main": "app.js",
     "type": "module",
     "scripts": {
@@ -28,8 +30,6 @@
     "_moduleAliases": {
         "#": "src"
     },
-    "author": "lucard17",
-    "license": "ISC",
     "dependencies": {
         "commander": "^13.1.0",
         "dotenv": "^16.3.1",

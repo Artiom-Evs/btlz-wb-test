@@ -1,5 +1,4 @@
-# provide a name if you wish
-# name: btlz-test
+name: btlz-wb-test
 
 networks:
   postgres-net:
@@ -14,7 +13,7 @@ services:
   postgres:
     container_name: postgres
 
-    image: postgres:16.1-alpine
+    image: postgres:17-alpine
 
     environment:
       - PGPORT=${POSTGRES_PORT}
