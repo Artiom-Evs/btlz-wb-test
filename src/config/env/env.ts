@@ -19,6 +19,9 @@ const envSchema = z.object({
             .regex(/^[0-9]+$/)
             .transform((value) => parseInt(value)),
     ]),
+
+    WB_API_TOKEN: z.string(),
+    WB_DATA_UPDATE_INTERVAL_MINUTES: z.coerce.number().int().positive(),
 });
 
 const env = envSchema.parse({
@@ -29,6 +32,8 @@ const env = envSchema.parse({
     POSTGRES_PASSWORD: process.env.POSTGRES_PASSWORD,
     NODE_ENV: process.env.NODE_ENV,
     APP_PORT: process.env.APP_PORT,
+    WB_API_TOKEN: process.env.WB_API_TOKEN,
+    WB_DATA_UPDATE_INTERVAL_MINUTES: process.env.WB_DATA_UPDATE_INTERVAL_MINUTES,
 });
 
 export default env;
