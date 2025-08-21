@@ -22,6 +22,10 @@ const envSchema = z.object({
 
     WB_API_TOKEN: z.string(),
     WB_DATA_UPDATE_INTERVAL_MINUTES: z.coerce.number().int().positive(),
+
+    GOOGLE_INITIAL_SPREADSHEET_ID: z.string(),
+    GOOGLE_SERVICE_ACCOUNT_CLIENT_EMAIL: z.string().email(),
+    GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY: z.string(),
 });
 
 const env = envSchema.parse({
@@ -34,6 +38,9 @@ const env = envSchema.parse({
     APP_PORT: process.env.APP_PORT,
     WB_API_TOKEN: process.env.WB_API_TOKEN,
     WB_DATA_UPDATE_INTERVAL_MINUTES: process.env.WB_DATA_UPDATE_INTERVAL_MINUTES,
+    GOOGLE_INITIAL_SPREADSHEET_ID: process.env.GOOGLE_INITIAL_SPREADSHEET_ID,
+    GOOGLE_SERVICE_ACCOUNT_CLIENT_EMAIL: process.env.GOOGLE_SERVICE_ACCOUNT_CLIENT_EMAIL,
+    GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY: process.env.GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY,
 });
 
 export default env;
