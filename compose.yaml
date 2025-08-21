@@ -59,6 +59,12 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       PORT: ${APP_PORT}
       NODE_ENV: production
+      WB_API_TOKEN: ${WB_API_TOKEN}
+      WB_DATA_UPDATE_INTERVAL_MINUTES: ${WB_DATA_UPDATE_INTERVAL_MINUTES}
+      GOOGLE_INITIAL_SPREADSHEET_ID: ${GOOGLE_INITIAL_SPREADSHEET_ID}
+      GOOGLE_SERVICE_ACCOUNT_CLIENT_EMAIL: ${GOOGLE_SERVICE_ACCOUNT_CLIENT_EMAIL}
+      GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY: ${GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY}
+
 
     ports:
       - ${APP_PORT}:${APP_PORT}
@@ -75,5 +81,5 @@ services:
         max-size: 10m
         max-file: 5
 
-    command: [ "npm", "run", "start" ]
+    command: ["npm", "run", "start"]
     restart: unless-stopped
