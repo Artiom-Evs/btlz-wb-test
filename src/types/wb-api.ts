@@ -3,20 +3,28 @@ import { z } from "zod";
 export type ApiWarehouse = z.infer<typeof WarehouseSchema>;
 export type ApiResponse = z.infer<typeof ApiResponseSchema>;
 
-const StringNumberSchema = z.string().transform((val) => val.replace(",", "."));
+const NullableStringNumberSchema = z.string().transform<string | null>((val) => {
+    const regex = /^\d+(?:[.,]\d+)?$/;
+
+    if (typeof val !== "string" || !regex.test(val)) {
+        return null;
+    }
+
+    return val.replace(",", ".");
+});
 
 export const WarehouseSchema = z.object({
     geoName: z.string(),
     warehouseName: z.string(),
-    boxDeliveryBase: StringNumberSchema,
-    boxDeliveryCoefExpr: StringNumberSchema,
-    boxDeliveryLiter: StringNumberSchema,
-    boxDeliveryMarketplaceBase: StringNumberSchema,
-    boxDeliveryMarketplaceCoefExpr: StringNumberSchema,
-    boxDeliveryMarketplaceLiter: StringNumberSchema,
-    boxStorageBase: StringNumberSchema,
-    boxStorageCoefExpr: StringNumberSchema,
-    boxStorageLiter: StringNumberSchema,
+    boxDeliveryBase: NullableStringNumberSchema,
+    boxDeliveryCoefExpr: NullableStringNumberSchema,
+    boxDeliveryLiter: NullableStringNumberSchema,
+    boxDeliveryMarketplaceBase: NullableStringNumberSchema,
+    boxDeliveryMarketplaceCoefExpr: NullableStringNumberSchema,
+    boxDeliveryMarketplaceLiter: NullableStringNumberSchema,
+    boxStorageBase: NullableStringNumberSchema,
+    boxStorageCoefExpr: NullableStringNumberSchema,
+    boxStorageLiter: NullableStringNumberSchema,
 });
 
 export const ApiResponseSchema = z.object({
