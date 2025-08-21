@@ -1,54 +1,37 @@
-# Шаблон для выполнения тестового задания
+# btlz-wb-test #
 
-## Описание
-Шаблон подготовлен для того, чтобы попробовать сократить трудоемкость выполнения тестового задания.
+## Описание #
 
-В шаблоне настоены контейнеры для `postgres` и приложения на `nodejs`.  
-Для взаимодействия с БД используется `knex.js`.  
-В контейнере `app` используется `build` для приложения на `ts`, но можно использовать и `js`.
+Приложение реализует функциональность получения тарифов коробов из Wildberries API и записи этих тарифов в произвольное количество Google таблиц.
 
-Шаблон не является обязательным!\
-Можно использовать как есть или изменять на свой вкус.
+## Предварительные условия #
 
-Все настройки можно найти в файлах:
-- compose.yaml
-- dockerfile
-- package.json
-- tsconfig.json
-- src/config/env/env.ts
-- src/config/knex/knexfile.ts
+Для работы приложения требуются:
 
-## Команды:
+1. Docker Engine
+2. Токен доступа к Wildberries API
+3. Аутентификационные данные для сервисного аккаунта Google (email + private key)
 
-Запуск базы данных:
-```bash
-docker compose up -d --build postgres
+## Создание сервисного аккаунта #
+
+Для доступа к Google Sheets требуется создать сервисный аккаунт в Google Cloud Console.
+
+1. Откройте Google Cloud Console → ваш проект.
+2. Включите **Google Sheets API** (APIs & Services → Library → Enable).
+3. Перейдите в **IAM & Admin → Service Accounts** → **Create Service Account**.
+4. Задайте имя аккаунта, нажмите **Create**.
+5. Пропустите права (или оставьте default) → **Done**.
+6. В сервисном аккаунте → **Keys → Add Key → Create new key → JSON**.
+7. Скачайте JSON с `client_email` и `private_key`.
+8. Откройте нужную таблицу → **Share → Добавить пользователя**.
+9. Введите `client_email`, дайте права **Editor**.
+
+## Запуск приложения #
+
+1. Создайте конфигурационный файл .env на основе шаблона example.env и инициализируйте переменные требуемыми значениями
+
+2. Выполните следующую команду в папке проекта:
+
 ```
-
-Для выполнения миграций и сидов не из контейнера:
-```bash
-npm run knex:dev migrate latest
+docker compose up -d
 ```
-
-```bash
-npm run knex:dev seed run
-```
-Также можно использовать и остальные команды (`migrate make <name>`,`migrate up`, `migrate down` и т.д.)
-
-Для запуска приложения в режиме разработки:
-```bash
-npm run dev
-```
-
-Запуск проверки самого приложения:
-```bash
-docker compose up -d --build app
-```
-
-Для финальной проверки рекомендую:
-```bash
-docker compose down --rmi local --volumes
-docker compose up --build
-```
-
-PS: С наилучшими пожеланиями!
